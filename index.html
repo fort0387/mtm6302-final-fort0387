@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Recipes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#recipes">Skip to recipes</a>
+
+  <header class="top">
+    <h1>Pocket Recipes</h1>
+    <p>Your recipes, saved in this browser.</p>
+    <nav aria-label="Main sections">
+      <a href="#recipes">Recipes</a>
+      <a href="#add">Add a recipe</a>
+      <a href="#books">Recipe books</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="message-success" class="message success" role="status" hidden>Recipe added to My recipes.</div>
+    <div id="message-error" class="message error" role="alert" hidden>Could not save. Your browser storage may be full or blocked.</div>
+
+    <section id="recipes" aria-labelledby="recipes-title">
+      <h2 id="recipes-title">Recipes</h2>
+      <form class="tools" id="filter-form" role="search">
+        <div class="field">
+          <label for="search">Search by title or ingredient</label>
+          <input type="search" id="search" name="search" placeholder="e.g. lentil">
+        </div>
+        <div class="field">
+          <label for="category-filter">Category</label>
+          <select id="category-filter" name="category">
+            <option value="">All categories</option>
+            <option>Breakfast</option>
+            <option>Dinner</option>
+            <option>Dessert</option>
+            <option>Snacks</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="source-filter">Show</label>
+          <select id="source-filter" name="source">
+            <option value="all">All recipes</option>
+            <option value="sample">Sample recipes</option>
+            <option value="mine">My recipes</option>
+            <option value="favourites">Favourites</option>
+          </select>
+        </div>
+      </form>
+      <p id="result-count" aria-live="polite">Showing 6 recipes</p>
+
+      <p id="loading" class="loading" role="status" hidden>Resizing photo…</p>
+
+      <h3>Sample recipes</h3>
+      <ul class="grid" id="sample-list">
+        <li class="card" data-id="s1" data-category="Breakfast">
+          <img src="images/oatmeal.jpg" alt="Bowl of oatmeal topped with blueberries, raspberries, strawberries, banana slices and chia seeds">
+          <div class="body">
+            <h4>Banana oatmeal</h4>
+            <p class="meta">Breakfast · 15 min · 5 ingredients</p>
+            <div class="actions">
+              <button type="button" class="fav" aria-pressed="false">☆ Favourite</button>
+              <button type="button" class="view">View</button>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-id="s2" data-category="Dinner">
+          <img src="images/lentil.jpg" alt="White bowl of lentil soup topped with chopped herbs, with slices of bread behind it">
+          <div class="body">
+            <h4>Lentil soup</h4>
+            <p class="meta">Dinner · 35 min · 8 ingredients</p>
+            <div class="actions">
+              <button type="button" class="fav" aria-pressed="true">★ Favourite</button>
+              <button type="button" class="view">View</button>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-id="s3" data-category="Dinner">
+          <img src="images/pasta.jpg" alt="Plate of spaghetti with meat sauce, basil and grated cheese">
+          <div class="body">
+            <h4>Spaghetti with meat sauce</h4>
+            <p class="meta">Dinner · 25 min · 6 ingredients</p>
+            <div class="actions">
+              <button type="button" class="fav" aria-pressed="false">☆ Favourite</button>
+              <button type="button" class="view">View</button>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-id="s4" data-category="Dessert">
+          <img src="images/cookies.jpg" alt="Stack of chocolate chip cookies">
+          <div class="body">
+            <h4>Chocolate chip cookies</h4>
+            <p class="meta">Dessert · 30 min · 9 ingredients</p>
+            <div class="actions">
+              <button type="button" class="fav" aria-pressed="false">☆ Favourite</button>
+              <button type="button" class="view">View</button>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-id="s5" data-category="Snacks">
+          <img src="images/hummus.jpg" alt="Bowl of hummus swirled with olive oil, paprika and parsley">
+          <div class="body">
+            <h4>Classic hummus</h4>
+            <p class="meta">Snacks · 10 min · 6 ingredients</p>
+            <div class="actions">
+              <button type="button" class="fav" aria-pressed="false">☆ Favourite</button>
+              <button type="button" class="view">View</button>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-id="s6" data-category="Breakfast">
+          <img src="images/pancakes.jpg" alt="Stack of pancakes with butter and syrup on a white plate">
+          <div class="body">
+            <h4>Fluffy pancakes</h4>
+            <p class="meta">Breakfast · 20 min · 7 ingredients</p>
+            <div class="actions">
+              <button type="button" class="fav" aria-pressed="false">☆ Favourite</button>
+              <button type="button" class="view">View</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>My recipes</h3>
+      <ul class="grid" id="my-list"></ul>
+      <div id="empty-my" class="empty">
+        <p><strong>You haven't added a recipe yet.</strong></p>
+        <p>Use the form below to add your first one.</p>
+        <a class="btn" href="#add">Add a recipe</a>
+      </div>
+
+      <div id="empty-search" class="empty" hidden>
+        <p><strong>No recipes match your search.</strong></p>
+        <p>Try a different word or choose “All categories”.</p>
+      </div>
+    </section>
+
+    <section id="add" aria-labelledby="add-title">
+      <h2 id="add-title">Add a recipe</h2>
+      <form id="add-form" novalidate>
+        <div class="field">
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" required aria-describedby="title-error">
+          <p class="field-error" id="title-error" hidden>Enter a title for the recipe.</p>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="">Choose one</option>
+              <option>Breakfast</option>
+              <option>Dinner</option>
+              <option>Dessert</option>
+              <option>Snacks</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prep">Prep time (min)</label>
+            <input type="number" id="prep" name="prep" min="0" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="cook">Cook time (min)</label>
+            <input type="number" id="cook" name="cook" min="0" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="ingredients">Ingredients (one per line)</label>
+          <textarea id="ingredients" name="ingredients" rows="5" required></textarea>
+        </div>
+        <div class="field">
+          <label for="steps">Steps (one per line)</label>
+          <textarea id="steps" name="steps" rows="5" required></textarea>
+        </div>
+        <div class="field">
+          <label for="notes">Notes (250 words maximum)</label>
+          <textarea id="notes" name="notes" rows="3" aria-describedby="notes-count"></textarea>
+          <p id="notes-count" class="hint">0 / 250 words</p>
+        </div>
+        <div class="field">
+          <label for="photo">Photo (optional)</label>
+          <input type="file" id="photo" name="photo" accept="image/*">
+        </div>
+        <button type="submit" class="btn">Save recipe</button>
+      </form>
+      <p class="hint">Total time and ingredient count are calculated when you save.</p>
+    </section>
+
+    <section id="books" aria-labelledby="books-title">
+      <h2 id="books-title">Recipe books</h2>
+      <p>A book is a label you create. Collect recipes in it by category or one at a time.</p>
+      <form id="book-form" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="book-name">Book name</label>
+            <input type="text" id="book-name" name="book-name" placeholder="e.g. Weeknight dinners">
+          </div>
+          <div class="field">
+            <label for="book-category">Include favourites from</label>
+            <select id="book-category" name="book-category">
+              <option value="">No category</option>
+              <option>Breakfast</option>
+              <option>Dinner</option>
+              <option>Dessert</option>
+              <option>Snacks</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn">Create book</button>
+      </form>
+
+      <h3>Your books</h3>
+      <ul class="books" id="book-list">
+        <li class="book">
+          <div>
+            <strong>Weeknight dinners</strong>
+            <p class="meta">2 recipes · Lentil soup, Spaghetti with meat sauce</p>
+          </div>
+          <div class="actions">
+            <button type="button">Add recipe</button>
+            <button type="button" class="danger">Delete book</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="data" aria-labelledby="data-title">
+      <h2 id="data-title">Saved data</h2>
+      <p>Clear removes your recipes, favourites and books from this browser. Sample recipes stay.</p>
+      <button type="button" class="danger" id="clear-btn">Clear all my data</button>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Clear all your data?</h2>
+    <p>This deletes every recipe you added, your favourites and your books. It cannot be undone.</p>
+    <div class="actions">
+      <button type="button" id="confirm-cancel">Keep my data</button>
+      <button type="button" class="danger" id="confirm-yes">Clear everything</button>
+    </div>
+  </dialog>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <h2 id="detail-title">Lentil soup</h2>
+    <p class="meta">Dinner · 35 min total · 8 ingredients</p>
+    <h3>Ingredients</h3>
+    <ul>
+      <li>1 cup lentils</li><li>1 onion</li><li>2 garlic cloves</li><li>1 carrot</li>
+      <li>1 tsp cumin</li><li>4 cups vegetable stock</li><li>1 lemon</li><li>Salt</li>
+    </ul>
+    <h3>Steps</h3>
+    <ol>
+      <li>Soften the onion, garlic and carrot in a pot.</li>
+      <li>Add cumin, lentils and stock. Simmer 20 minutes.</li>
+      <li>Blend lightly, add lemon juice and salt.</li>
+    </ol>
+    <h3>Notes</h3>
+    <p>Good with crusty bread.</p>
+    <div class="actions">
+      <button type="button" id="detail-close">Close</button>
+      <button type="button" class="danger" hidden>Delete recipe</button>
+    </div>
+  </dialog>
+
+  <div id="undo-bar" class="message" role="status" hidden>
+    Recipe deleted. <button type="button" id="undo-btn">Undo</button>
+  </div>
+
+  <footer><p>Pocket Recipes · MTM6302 · Prototype</p></footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
